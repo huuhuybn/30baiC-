@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>30 Bài Tập C# - Lộ Trình Thăng Hạng</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Highlight.js for Code -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/tokyo-night-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <!-- Marked.js for Markdown parsing -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --surface-color: rgba(22, 27, 34, 0.7);
+            --primary-color: #58a6ff;
+            --text-main: #c9d1d9;
+            --text-muted: #8b949e;
+            --border-color: rgba(48, 54, 61, 0.5);
+            --accent-glow: rgba(88, 166, 255, 0.15);
+            
+            --level-d: #f85149; /* Red */
+            --level-c: #d29922; /* Yellow */
+            --level-b: #ea6045; /* Orange */
+            --level-a: #2ea043; /* Green */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(88, 166, 255, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(234, 96, 69, 0.05), transparent 25%);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInDown 1s ease;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #58a6ff, #a371f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Markdown Styles */
+        .content-box {
+            background: var(--surface-color);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+            color: #fff;
+        }
+        
+        /* Auto coloring for levels based on content */
+        h2:contains("CẤP ĐỘ 1") { color: var(--level-d); border-bottom-color: var(--level-d); }
+
+        h3 {
+            font-size: 1.4rem;
+            color: #fff;
+            margin-top: 30px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        strong {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        /* Code Blocks Premium Styling */
+        pre {
+            background: #010409 !important;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px;
+            overflow-x: auto;
+            margin: 20px 0;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Inline code */
+        p > code, li > code {
+            background: rgba(110, 118, 129, 0.2);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            color: #ff7b72;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
+        }
+        
+        hr {
+            border: 0;
+            height: 1px;
+            background: var(--border-color);
+            margin: 40px 0;
+        }
+        
+        /* Navigation / Levels Filter */
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .filter-btn:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Lộ Trình 30 Bài Tập C#</h1>
+            <p class="subtitle">Từ Căn bản đến Hướng đối tượng nâng cao (Media Processor)</p>
+        </header>
+
+        <div class="filters">
+            <button class="filter-btn" onclick="document.querySelectorAll('h2')[0].scrollIntoView({behavior: 'smooth'})">Nhóm D (Cấp 1)</button>
+            <button class="filter-btn" onclick="document.querySelectorAll('h2')[1].scrollIntoView({behavior: 'smooth'})">Nhóm C (Cấp 2)</button>
+            <button class="filter-btn" onclick="document.querySelectorAll('h2')[2].scrollIntoView({behavior: 'smooth'})">Nhóm B (Cấp 3)</button>
+            <button class="filter-btn" onclick="document.querySelectorAll('h2')[3].scrollIntoView({behavior: 'smooth'})">Nhóm A (Cấp 4)</button>
+        </div>
+
+        <div class="content-box" id="markdown-container">
+            <!-- Content will be injected here -->
+        </div>
+    </div>
+
+    <script>
+        // Inject Markdown Content safely
+        const rawMarkdown = "# L\u1ed9 Tr\u00ecnh 30 B\u00e0i T\u1eadp C# Chi Ti\u1ebft (K\u00e8m C\u00e1ch D\u00f9ng Trong Program.cs)\n\nD\u01b0\u1edbi \u0111\u00e2y l\u00e0 phi\u00ean b\u1ea3n m\u1edf r\u1ed9ng c\u1ee7a l\u1ed9 tr\u00ecnh 30 b\u00e0i t\u1eadp, \u0111i k\u00e8m h\u01b0\u1edbng d\u1eabn chi ti\u1ebft c\u00e1ch h\u1ecdc vi\u00ean c\u1ea7n tri\u1ec3n khai m\u00e3 ngu\u1ed3n trong h\u00e0m `Main` c\u1ee7a file `Program.cs`.\n\n## \ud83d\udfe2 C\u1ea4P \u0110\u1ed8 1: X\u00c2Y D\u1ef0NG N\u1ec0N T\u1ea2NG (D\u00e0nh cho Nh\u00f3m D)\n\n**1. Hello World**\n- **Y\u00eau c\u1ea7u:** In ra m\u00e0n h\u00ecnh d\u00f2ng ch\u1eef \"Xin ch\u00e0o C#\".\n- **Program.cs:** `Console.WriteLine(\"Xin ch\u00e0o C#\");`\n\n**2. Ki\u1ec3m tra ch\u1eb5n l\u1ebb**\n- **Y\u00eau c\u1ea7u:** Nh\u1eadp s\u1ed1 nguy\u00ean t\u1eeb b\u00e0n ph\u00edm, ki\u1ec3m tra ch\u1eb5n/l\u1ebb b\u1eb1ng `if-else`.\n- **Program.cs:** \n```csharp\nint n = int.Parse(Console.ReadLine());\nif (n % 2 == 0) Console.WriteLine(\"Ch\u1eb5n\");\nelse Console.WriteLine(\"L\u1ebb\");\n```\n\n**3. \u00c9p ki\u1ec3u an to\u00e0n (Safe Parsing)**\n- **Y\u00eau c\u1ea7u:** Thay v\u00ec d\u00f9ng `int.Parse` g\u00e2y s\u1eadp ch\u01b0\u01a1ng tr\u00ecnh khi nh\u1eadp ch\u1eef, h\u00e3y d\u00f9ng `int.TryParse`.\n- **Program.cs:** \n```csharp\nConsole.Write(\"Nh\u1eadp tu\u1ed5i: \");\nif (int.TryParse(Console.ReadLine(), out int tuoi)) {\n    Console.WriteLine($\"Tu\u1ed5i l\u00e0 {tuoi}\");\n} else {\n    Console.WriteLine(\"Nh\u1eadp sai \u0111\u1ecbnh d\u1ea1ng!\");\n}\n```\n\n**4. V\u00f2ng l\u1eb7p for c\u01a1 b\u1ea3n**\n- **Y\u00eau c\u1ea7u:** D\u00f9ng v\u00f2ng l\u1eb7p `for` in ra c\u00e1c s\u1ed1 t\u1eeb 1 \u0111\u1ebfn 10.\n- **Program.cs:** `for (int i = 1; i <= 10; i++) Console.WriteLine(i);`\n\n**5. Menu V\u00f4 H\u1ea1n (while-switch)**\n- **Y\u00eau c\u1ea7u:** T\u1ea1o menu ch\u1ea1y li\u00ean t\u1ee5c, ch\u1ec9 tho\u00e1t khi ng\u01b0\u1eddi d\u00f9ng ch\u1ecdn \"2\".\n- **Program.cs:** \n```csharp\nwhile(true) {\n    Console.WriteLine(\"1. Ch\u00e0o | 2. Tho\u00e1t\");\n    string chon = Console.ReadLine();\n    switch(chon) {\n        case \"1\": Console.WriteLine(\"Xin ch\u00e0o\"); break;\n        case \"2\": return; // Tho\u00e1t h\u00e0m Main\n    }\n}\n```\n\n**6. Duy\u1ec7t M\u1ea3ng (Array)**\n- **Y\u00eau c\u1ea7u:** Khai b\u00e1o m\u1ea3ng 3 chu\u1ed7i v\u00e0 d\u00f9ng `foreach` \u0111\u1ec3 in.\n- **Program.cs:** \n```csharp\nstring[] names = { \"A\", \"B\", \"C\" };\nforeach(string name in names) Console.WriteLine(name);\n```\n\n**7. Thu\u1eadt to\u00e1n t\u00ecm Max trong m\u1ea3ng**\n- **Y\u00eau c\u1ea7u:** Khai b\u00e1o m\u1ea3ng s\u1ed1 nguy\u00ean, d\u00f9ng v\u00f2ng l\u1eb7p t\u00ecm s\u1ed1 l\u1edbn nh\u1ea5t.\n- **Program.cs:** \n```csharp\nint[] arr = { 1, 5, 3, 9, 2 };\nint max = arr[0];\nforeach(int x in arr) if (x > max) max = x;\nConsole.WriteLine(max);\n```\n\n**8. Vi\u1ebft H\u00e0m (Method) 1**\n- **Y\u00eau c\u1ea7u:** Vi\u1ebft h\u00e0m `static int TinhTong(int a, int b)` b\u00ean ngo\u00e0i h\u00e0m `Main`.\n- **Program.cs:** \n```csharp\nstatic int TinhTong(int a, int b) { return a + b; }\nstatic void Main() {\n    int ketQua = TinhTong(5, 7);\n    Console.WriteLine(ketQua);\n}\n```\n\n**9. Vi\u1ebft H\u00e0m (Method) 2**\n- **Y\u00eau c\u1ea7u:** Vi\u1ebft h\u00e0m `static bool KiemTraDuoi(string file)` d\u00f9ng `.EndsWith()`.\n- **Program.cs:** \n```csharp\nstatic bool KiemTraDuoi(string file) { return file.EndsWith(\".mp4\"); }\nstatic void Main() {\n    Console.WriteLine(KiemTraDuoi(\"video.mp4\")); // True\n}\n```\n\n**10. T\u00edch h\u1ee3p H\u00e0m v\u00e0 M\u1ea3ng**\n- **Y\u00eau c\u1ea7u:** Khai b\u00e1o m\u1ea3ng trong `Main`, truy\u1ec1n m\u1ea3ng \u0111\u00f3 v\u00e0o 1 h\u00e0m \u0111\u1ec3 in.\n- **Program.cs:** \n```csharp\nstatic void InDanhSach(string[] danhSach) {\n    foreach(var item in danhSach) Console.WriteLine(item);\n}\nstatic void Main() {\n    string[] ds = { \"v1.mp4\", \"v2.mp4\" };\n    InDanhSach(ds);\n}\n```\n\n---\n\n## \ud83d\udfe1 C\u1ea4P \u0110\u1ed8 2: NH\u1eacP M\u00d4N H\u01af\u1edaNG \u0110\u1ed0I T\u01af\u1ee2NG (D\u00e0nh cho Nh\u00f3m C)\n\n**11. T\u1ea1o L\u1edbp (Class)**\n- **Y\u00eau c\u1ea7u:** T\u1ea1o file m\u1edbi `SinhVien.cs` ch\u1ee9a class `SinhVien` (c\u00f3 `public string HoTen; public int Tuoi;`).\n\n**12. Kh\u1edfi t\u1ea1o \u0110\u1ed1i t\u01b0\u1ee3ng (Object)**\n- **Y\u00eau c\u1ea7u:** G\u1ecdi class SinhVien ra d\u00f9ng.\n- **Program.cs:** \n```csharp\nSinhVien sv = new SinhVien();\nsv.HoTen = \"Huy\"; sv.Tuoi = 20;\nConsole.WriteLine(sv.HoTen);\n```\n\n**13. H\u00e0m kh\u1edfi t\u1ea1o (Constructor)**\n- **Y\u00eau c\u1ea7u:** C\u1eadp nh\u1eadt `SinhVien.cs` th\u00eam `public SinhVien(string ten, int tuoi) { ... }`.\n- **Program.cs:** \n```csharp\nSinhVien sv = new SinhVien(\"Huy\", 20); // G\u1ecdi constructor\n```\n\n**14. Ph\u01b0\u01a1ng th\u1ee9c (Method trong Class)**\n- **Y\u00eau c\u1ea7u:** Trong class `SinhVien`, th\u00eam h\u00e0m `public void InThongTin()`.\n- **Program.cs:** \n```csharp\nSinhVien sv = new SinhVien(\"Huy\", 20);\nsv.InThongTin(); // T\u1ef1 in ra t\u00ean v\u00e0 tu\u1ed5i\n```\n\n**15. Danh s\u00e1ch \u0111\u1ed9ng (List<T>)**\n- **Y\u00eau c\u1ea7u:** D\u00f9ng `List<string>` \u0111\u1ec3 l\u01b0u t\u00ean li\u00ean t\u1ee5c kh\u00f4ng b\u1ecb gi\u1edbi h\u1ea1n s\u1ed1 l\u01b0\u1ee3ng.\n- **Program.cs:** \n```csharp\nList<string> ds = new List<string>();\nds.Add(\"File1\"); ds.Add(\"File2\");\nConsole.WriteLine(ds.Count); // In ra 2\n```\n\n**16. K\u1ebft h\u1ee3p List v\u00e0 Class**\n- **Y\u00eau c\u1ea7u:** T\u1ea1o danh s\u00e1ch c\u00e1c \u0111\u1ed1i t\u01b0\u1ee3ng SinhVien.\n- **Program.cs:** \n```csharp\nList<SinhVien> ds = new List<SinhVien>();\nds.Add(new SinhVien(\"A\", 20));\nds.Add(new SinhVien(\"B\", 21));\n```\n\n**17. Duy\u1ec7t Object trong List**\n- **Y\u00eau c\u1ea7u:** D\u00f9ng v\u00f2ng l\u1eb7p g\u1ecdi h\u00e0m c\u1ee7a c\u00e1c object trong danh s\u00e1ch.\n- **Program.cs:** \n```csharp\nforeach(SinhVien sv in ds) {\n    sv.InThongTin();\n}\n```\n\n**18. M\u00f4 h\u00ecnh Bao \u0111\u00f3ng (Properties - get/set)**\n- **Y\u00eau c\u1ea7u:** S\u1eeda thu\u1ed9c t\u00ednh Tu\u1ed5i th\u00e0nh Property \u0111\u1ec3 c\u1ea5m g\u00e1n tu\u1ed5i \u00e2m.\n- **SinhVien.cs:** `private int _tuoi; public int Tuoi { get { return _tuoi; } set { _tuoi = value < 0 ? 0 : value; } }`\n- **Program.cs:** `sv.Tuoi = -5; Console.WriteLine(sv.Tuoi); // In ra 0`\n\n**19. T\u01b0 duy Ch\u1ee9a \u0111\u1ef1ng (Composition) 1**\n- **Y\u00eau c\u1ea7u:** T\u1ea1o class `LopHoc` c\u00f3 ch\u1ee9a List SinhVien.\n- **LopHoc.cs:** `public List<SinhVien> DanhSachSV = new List<SinhVien>();`\n- **Program.cs:** \n```csharp\nLopHoc lop = new LopHoc();\nlop.DanhSachSV.Add(new SinhVien(\"A\", 20));\n```\n\n**20. T\u01b0 duy Ch\u1ee9a \u0111\u1ef1ng 2 (\u1ea8n gi\u1ea5u logic)**\n- **Y\u00eau c\u1ea7u:** Chuy\u1ec3n h\u00e0m x\u1eed l\u00fd (Th\u00eam/Xem) v\u00e0o trong class LopHoc. Program.cs tr\u1edf n\u00ean c\u1ef1c k\u1ef3 g\u1ecdn g\u00e0ng.\n- **Program.cs:** \n```csharp\nLopHoc lop = new LopHoc();\n// Ng\u01b0\u1eddi d\u00f9ng thao t\u00e1c qua Menu\nlop.ThemMoi(\"Nguyen Van A\", 20);\nlop.HienThiTatCa();\n```\n\n---\n\n## \ud83d\udfe0 C\u1ea4P \u0110\u1ed8 3: K\u1ebe TH\u1eeaA V\u00c0 \u0110A H\u00ccNH (D\u00e0nh cho Nh\u00f3m B)\n\n**21. K\u1ebf th\u1eeba (Inheritance)**\n- **Y\u00eau c\u1ea7u:** T\u1ea1o class cha `NhanVien`, class con `GiamDoc : NhanVien`.\n- **Program.cs:** \n```csharp\nGiamDoc gd = new GiamDoc();\ngd.Ten = \"X\"; // L\u1ea5y t\u1eeb class cha NhanVien\ngd.TienThuong = 500; // C\u1ee7a ri\u00eang GiamDoc\n```\n\n**22. H\u00e0m \u1ea2o (Virtual)**\n- **Y\u00eau c\u1ea7u:** Trong class `NhanVien`, th\u00eam `public virtual double TinhLuong() { return 5000; }`.\n\n**23. Ghi \u0111\u00e8 (Override)**\n- **Y\u00eau c\u1ea7u:** Trong `GiamDoc`, th\u00eam `public override double TinhLuong() { return 5000 + TienThuong; }`.\n\n**24. T\u00ednh \u0110a h\u00ecnh (Polymorphism) c\u01a1 b\u1ea3n**\n- **Y\u00eau c\u1ea7u:** \u00c9p ki\u1ec3u class con th\u00e0nh class cha nh\u01b0ng khi g\u1ecdi h\u00e0m v\u1eabn ra k\u1ebft qu\u1ea3 c\u1ee7a con.\n- **Program.cs:** \n```csharp\nNhanVien nv = new GiamDoc(); // \u0110a h\u00ecnh\nConsole.WriteLine(nv.TinhLuong()); // Ch\u1ea1y h\u00e0m c\u1ee7a GiamDoc\n```\n\n**25. Qu\u1ea3n l\u00fd \u0110a h\u00ecnh b\u1eb1ng danh s\u00e1ch**\n- **Y\u00eau c\u1ea7u:** L\u01b0u chung t\u1ea5t c\u1ea3 v\u00e0o 1 list cha.\n- **Program.cs:** \n```csharp\nList<NhanVien> list = new List<NhanVien>();\nlist.Add(new NhanVien());\nlist.Add(new GiamDoc());\nforeach(NhanVien n in list) {\n    // T\u1ef1 \u0111\u1ed9ng g\u1ecdi \u0111\u00fang TinhLuong() c\u1ee7a t\u1eebng class t\u01b0\u01a1ng \u1ee9ng\n    Console.WriteLine(n.TinhLuong()); \n}\n```\n\n**26. D\u1ef1 \u00e1n Mini OOP**\n- **Y\u00eau c\u1ea7u:** T\u1ea1o class cha `Vehicle` c\u00f3 h\u00e0m \u1ea3o `Start()`. T\u1ea1o class `Car` v\u00e0 `Bike` override `Start()`.\n- **Program.cs:** \n```csharp\nGarage g = new Garage();\ng.AddVehicle(new Car());\ng.AddVehicle(new Bike());\ng.StartAll(); // V\u00f2ng l\u1eb7p foreach g\u1ecdi Start() c\u1ee7a c\u00e1c xe\n```\n\n---\n\n## \ud83d\udd34 C\u1ea4P \u0110\u1ed8 4: TR\u1eeaU T\u01af\u1ee2NG V\u00c0 KI\u1ebeN TR\u00daC N\u00c2NG CAO (D\u00e0nh cho Nh\u00f3m A)\n\n**27. Abstract Class**\n- **Y\u00eau c\u1ea7u:** S\u1eeda `Vehicle` th\u00e0nh `abstract class`. B\u1eaft bu\u1ed9c class con ph\u1ea3i t\u1ef1 thi\u1ebft k\u1ebf h\u00e0m `Start()`.\n- **Program.cs:** C\u1ea5u tr\u00fac h\u00e0m Main kh\u00f4ng \u0111\u1ed5i, nh\u01b0ng sinh vi\u00ean s\u1ebd th\u1ea5y kh\u00f4ng th\u1ec3 kh\u1edfi t\u1ea1o `new Vehicle()` \u0111\u01b0\u1ee3c n\u1eefa.\n\n**28. Interfaces**\n- **Y\u00eau c\u1ea7u:** Interface ch\u1ec9 \u0111\u1ecbnh ngh\u0129a h\u00e0nh vi, kh\u00f4ng ch\u1ee9a logic. T\u1ea1o `interface ICompressible { void Compress(); }`. Cho `VideoFile` th\u1ef1c thi interface n\u00e0y.\n- **Program.cs:** \n```csharp\nMediaFile file = new VideoFile();\nif (file is ICompressible) {\n    ((ICompressible)file).Compress();\n}\n```\n\n**29. Qu\u1ea3n L\u00fd Ngo\u1ea1i L\u1ec7 (Exception Handling)**\n- **Y\u00eau c\u1ea7u:** Vi\u1ebft class ngo\u1ea1i l\u1ec7 ri\u00eang `public class InvalidMediaException : Exception`.\n- **Program.cs:** \n```csharp\ntry {\n    throw new InvalidMediaException(\"\u0110u\u00f4i file kh\u00f4ng \u0111\u01b0\u1ee3c h\u1ed7 tr\u1ee3!\");\n} \ncatch (InvalidMediaException ex) {\n    Console.ForegroundColor = ConsoleColor.Red;\n    Console.WriteLine(ex.Message);\n}\n```\n\n**30. \u1ee8ng D\u1ee5ng LINQ**\n- **Y\u00eau c\u1ea7u:** L\u1ecdc d\u1eef li\u1ec7u nhanh m\u00e0 kh\u00f4ng c\u1ea7n d\u00f9ng `foreach`.\n- **Program.cs:** \n```csharp\nList<SinhVien> ds = new List<SinhVien>() { /* c\u00e1c sinh vi\u00ean */ };\n// T\u00ecm nh\u1eefng sinh vi\u00ean tr\u00ean 18 tu\u1ed5i\nvar danhSachLoc = ds.Where(sv => sv.Tuoi > 18).ToList();\n// In ra\ndanhSachLoc.ForEach(sv => sv.InThongTin());\n```\n";
+        
+        // Render Markdown
+        document.getElementById('markdown-container').innerHTML = marked.parse(rawMarkdown);
+        
+        // Apply syntax highlighting
+        document.querySelectorAll('pre code').forEach((el) => {
+            hljs.highlightElement(el);
+        });
+        
+        // Colorize H2 tags dynamically based on text
+        document.querySelectorAll('h2').forEach(h2 => {
+            if(h2.innerText.includes('CẤP ĐỘ 1')) {
+                h2.style.color = '#f85149';
+                h2.style.borderBottomColor = 'rgba(248, 81, 73, 0.3)';
+            } else if(h2.innerText.includes('CẤP ĐỘ 2')) {
+                h2.style.color = '#d29922';
+                h2.style.borderBottomColor = 'rgba(210, 153, 34, 0.3)';
+            } else if(h2.innerText.includes('CẤP ĐỘ 3')) {
+                h2.style.color = '#ea6045';
+                h2.style.borderBottomColor = 'rgba(234, 96, 69, 0.3)';
+            } else if(h2.innerText.includes('CẤP ĐỘ 4')) {
+                h2.style.color = '#2ea043';
+                h2.style.borderBottomColor = 'rgba(46, 160, 67, 0.3)';
+            }
+        });
+    </script>
+</body>
+</html>
